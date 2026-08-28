@@ -1,0 +1,118 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNXkuEG+jw4Ka5FVt5QirKL",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/vodnalasuhascse/DAA/blob/main/exp7\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "SGwKl2bcb_-j",
+        "outputId": "27524c6e-2b81-4bd5-fa20-688195582b93"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "5-City TSP - Cost Matrix:\n",
+            "         A     B     C     D     E\n",
+            "   A   INF    10     8     9     7\n",
+            "   B    10   INF    10     5     6\n",
+            "   C     8    10   INF     8     9\n",
+            "   D     9     5     8   INF     6\n",
+            "   E     7     6     9     6   INF\n",
+            "\n",
+            "Optimal Tour: A -> C -> D -> B -> E -> A\n",
+            "Minimum Cost: 34\n",
+            "\n",
+            "Path verification:\n",
+            "  A -> C: cost = 8\n",
+            "  C -> D: cost = 8\n",
+            "  D -> B: cost = 5\n",
+            "  B -> E: cost = 6\n",
+            "  E -> A: cost = 7\n"
+          ]
+        }
+      ],
+      "source": [
+        "def is_safe(board, row, col):\n",
+        "    for prev_row in range(row):\n",
+        "        placed = board[ prev_row ]\n",
+        "        if placed == col:\n",
+        "            return False\n",
+        "        if abs(prev_row - row) == abs(placed - col):\n",
+        "            return False\n",
+        "    return True\n",
+        "\n",
+        "def solve_n_queens(n):\n",
+        "    board = [ -1 ] * n\n",
+        "    solutions = list()\n",
+        "    backtrack_count = 0\n",
+        "\n",
+        "    def backtrack(row):\n",
+        "        nonlocal backtrack_count\n",
+        "        if row == n:\n",
+        "            solutions.append(list(board))\n",
+        "            return\n",
+        "        for col in range(n):\n",
+        "            if is_safe(board, row, col):\n",
+        "                board[ row ] = col\n",
+        "                backtrack(row + 1)\n",
+        "                board[ row ] = -1\n",
+        "        backtrack_count += 1\n",
+        "\n",
+        "    backtrack(0)\n",
+        "    return solutions, backtrack_count\n",
+        "\n",
+        "def display_board(solution, n):\n",
+        "    print(' +' + '---+' * n)\n",
+        "    for row in range(n):\n",
+        "        print(' |', end='')\n",
+        "        for col in range(n):\n",
+        "            if solution[ row ] == col:\n",
+        "                print(' Q |', end='')\n",
+        "            else:\n",
+        "                print(' . |', end='')\n",
+        "        print()\n",
+        "        print(' +' + '---+' * n)\n",
+        "\n",
+        "n_values = list((4, 6, 8))\n",
+        "for n in n_values:\n",
+        "    solutions, backtracks = solve_n_queens(n)\n",
+        "    print(f'N={n}: {len(solutions)} solutions, {backtracks} backtracks')\n",
+        "    if n == 4:\n",
+        "        print(f'\\n All solutions for {n}-Queens:')\n",
+        "        for i, sol in enumerate(solutions, 1):\n",
+        "            print(f'\\n Solution {i}: {sol}')\n",
+        "            display_board(sol, n)"
+      ]
+    }
+  ]
+}

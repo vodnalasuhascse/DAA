@@ -1,0 +1,107 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMWG/xTuWxjOF0Ue/IGXRiY",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/vodnalasuhascse/DAA/blob/main/exp10\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "SGwKl2bcb_-j",
+        "outputId": "27524c6e-2b81-4bd5-fa20-688195582b93"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "5-City TSP - Cost Matrix:\n",
+            "         A     B     C     D     E\n",
+            "   A   INF    10     8     9     7\n",
+            "   B    10   INF    10     5     6\n",
+            "   C     8    10   INF     8     9\n",
+            "   D     9     5     8   INF     6\n",
+            "   E     7     6     9     6   INF\n",
+            "\n",
+            "Optimal Tour: A -> C -> D -> B -> E -> A\n",
+            "Minimum Cost: 34\n",
+            "\n",
+            "Path verification:\n",
+            "  A -> C: cost = 8\n",
+            "  C -> D: cost = 8\n",
+            "  D -> B: cost = 5\n",
+            "  B -> E: cost = 6\n",
+            "  E -> A: cost = 7\n"
+          ]
+        }
+      ],
+      "source": [
+        "from itertools import permutations\n",
+        "\n",
+        "INF = float('inf')\n",
+        "\n",
+        "def tsp_brute_force(cost, n):\n",
+        "    cities = list(range(1, n))\n",
+        "    best_cost = INF\n",
+        "    best_path = None\n",
+        "    for perm in permutations(cities):\n",
+        "        path = list((0,)) + list(perm) + list((0,))\n",
+        "        c = sum(cost[ path[ i ] ][ path[ i + 1 ] ] for i in range(n))\n",
+        "        if c < best_cost:\n",
+        "            best_cost = c\n",
+        "            best_path = path\n",
+        "    return best_path, best_cost\n",
+        "\n",
+        "cost = [\n",
+        "    [INF, 10,  8,  9,  7],\n",
+        "    [ 10, INF, 10,  5,  6],\n",
+        "    [  8, 10, INF,  8,  9],\n",
+        "    [  9,  5,  8, INF,  6],\n",
+        "    [  7,  6,  9,  6, INF]\n",
+        "]\n",
+        "n = 5\n",
+        "cities = list(('A', 'B', 'C', 'D', 'E'))\n",
+        "best_path, best_cost = tsp_brute_force(cost, n)\n",
+        "\n",
+        "print('5-City TSP - Cost Matrix:')\n",
+        "print(f'{\"\":>4}', ' '.join(f'{c:>5}' for c in cities))\n",
+        "for i, row in enumerate(cost):\n",
+        "    r = [ 'INF' if x == INF else str(x) for x in row ]\n",
+        "    print(f'{cities[ i ]:>4}', ' '.join(f'{v:>5}' for v in r))\n",
+        "\n",
+        "print(f'\\nOptimal Tour: {\" -> \".join(cities[ i ] for i in best_path)}')\n",
+        "print(f'Minimum Cost: {best_cost}')\n",
+        "print(f'\\nPath verification:')\n",
+        "for i in range(n):\n",
+        "    u, v = best_path[ i ], best_path[ i + 1 ]\n",
+        "    print(f'  {cities[ u ]} -> {cities[ v ]}: cost = {cost[ u ][ v ]}')"
+      ]
+    }
+  ]
+}
